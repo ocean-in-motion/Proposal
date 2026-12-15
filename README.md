@@ -1,4 +1,4 @@
-# KC & Roscoe + SkyLine proposal
+# SkyLine marketing proposal
 
 One-page monthly marketing proposal by Ocean In Motion. No build step.
 
