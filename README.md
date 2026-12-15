@@ -1,4 +1,4 @@
-# SkyLine marketing proposal
+# SkyLine social media proposal
 
 One-page monthly marketing proposal by Ocean In Motion. No build step.
 
