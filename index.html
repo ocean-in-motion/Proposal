@@ -214,6 +214,8 @@ dl{margin:26px 0 22px}dt{font:700 19px/1.25 "Red Hat Display",system-ui,sans-ser
 <div class="exs"><h3>Example monthly packages</h3><div id="ex"></div></div></div></section>
 
 <style>
+/* navy and red: white pages, light navy panels, no pink */
+.wht{--tint:#eef1f6;--pale:#cdd6e4}.wht body>section:is(#admin,#price){background:#fff}.wht .qt,.wht #ex article{box-shadow:inset 0 0 0 1.5px #c9d1df}
 #decide{background:var(--a);color:#fff;transition:background .6s;--mute:#ffffffd9;--line:#ffffff40}
 #decide .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 #decide .btn{background:#fff;color:var(--a)}#decide .act{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 24px}#decide .btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
@@ -290,7 +292,7 @@ $$('#found3 button').forEach((b,i)=>b.onclick=()=>{st.cl=st.cl===i?-1:i;clv()});
 const P=[['Indigo and sky, as it is now','#42378f','#5fb0dc'],['Navy and red','#16294f','#e0565c'],['Forest and gold','#1e4a3a','#dba93f'],['Charcoal and orange','#2a2d33','#f08a3c'],['Burgundy and sand','#6b1f2e','#d3ab7c']],LT=['Modern','Classic','Sporty'];
 $('pal').innerHTML=P.map((p,i)=>`<button data-i="${i}"><i style="--x:${p[1]};--y:${p[2]}"></i>${p[0]}</button>`).join('');
 $('let').innerHTML=LT.map((l,i)=>`<button data-i="${i}" class="l${i+1}" style="font-size:18px">${l}</button>`).join('');
-const brand=()=>{const r=document.documentElement.style;r.setProperty('--a',P[st.pal][1]);r.setProperty('--b',P[st.pal][2]);$$('#pal button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.pal));$$('#let button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.let));$$('[data-name]').forEach(e=>e.textContent=st.name.trim()||'Your new name');$('face').className='l'+(st.let+1);recap()};
+const brand=()=>{const r=document.documentElement.style;r.setProperty('--a',P[st.pal][1]);r.setProperty('--b',P[st.pal][2]);document.documentElement.classList.toggle('wht',st.pal===1);$$('#pal button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.pal));$$('#let button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.let));$$('[data-name]').forEach(e=>e.textContent=st.name.trim()||'Your new name');$('face').className='l'+(st.let+1);recap()};
 $('nm').value=st.name;$('nm').oninput=e=>{st.name=e.target.value;brand()};
 $$('#pal button').forEach((b,i)=>b.onclick=()=>{st.pal=i;brand()});$$('#let button').forEach((b,i)=>b.onclick=()=>{st.let=i;brand()});
 
