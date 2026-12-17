@@ -396,11 +396,11 @@ const plan=()=>{R.slice(1).forEach(r=>{const e=$('q-'+r[0]);r[4]==='qty'?e.textC
 $$('.qt button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st.q[k]=Math.max(0,Math.min(40,st.q[k]+ +b.dataset.d));plan()});
 R.forEach(r=>{$('p-'+r[0]).oninput=e=>{st.p[r[0]]=Math.min(99999,+e.target.value.replace(/[^\d.]/g,'')||0);plan()};if(r[4]==='sw')$('q-'+r[0]).onchange=e=>{st.q[r[0]]=e.target.checked?1:0;plan()}});
 
-// example packages
+// example packages: each one includes the website and all the optional features
 const EX=[['Website only',{}],['Inventory essentials',{visit:1}],['Digital presence',{visit:1,p8:1,vid:2}],['Full marketing',{visit:2,p8:1,vid:4}]];
 const say={visit:n=>`${n} photography visit${n>1?'s':''}`,p8:()=>'8 to 12 photo posts',vid:n=>`${n} videos`};
-function exs(){$('ex').innerHTML=EX.map(([n,q])=>`<article><h4>${n}</h4><div class="num">${usd(R.reduce((s,r)=>s+(r[0]==='web'?1:q[r[0]]||0)*price(r),0))}</div><ul><li>Website program</li>${Object.entries(q).map(([k,v])=>`<li>${say[k](v)}</li>`).join('')}</ul><button aria-label="Use this plan: ${n}" aria-pressed="${Object.keys(st.q).every(k=>(st.q[k]||0)===(q[k]||0))}">Use this plan</button></article>`).join('');
-$$('#ex button').forEach((b,i)=>b.onclick=()=>{Object.keys(st.q).forEach(k=>st.q[k]=EX[i][1][k]||0);plan();glide(tops[secs.indexOf($('price'))]+$('pg').offsetTop-90)})}
+function exs(){$('ex').innerHTML=EX.map(([n,q])=>`<article><h4>${n}</h4><div class="num">${usd(R.reduce((s,r)=>s+(r[0]==='web'?1:q[r[0]]||0)*price(r),BUNDLE))}</div><ul><li>Website program</li><li>All optional features</li>${Object.entries(q).map(([k,v])=>`<li>${say[k](v)}</li>`).join('')}</ul><button aria-label="Use this plan: ${n}" aria-pressed="${free&&Object.keys(st.q).every(k=>(st.q[k]||0)===(q[k]||0))}">Use this plan</button></article>`).join('');
+$$('#ex button').forEach((b,i)=>b.onclick=()=>{Object.keys(st.q).forEach(k=>st.q[k]=EX[i][1][k]||0);free=true;gift();plan();glide(tops[secs.indexOf($('price'))]+$('pg').offsetTop-90)})}
 
 // recap
 const items=()=>{const c=calc(),q=st.q;return[['Business name',st.name.trim()||'Still deciding'],['Colors and lettering',`${P[st.pal][0].replace(', as it is now','')}, ${LT[st.let].toLowerCase()}`],['Who takes the photos',q.visit?`Ocean, ${q.visit} visit${q.visit>1?'s':''} a month`:'Your team'],['Who uploads the cars',q.visit?'Ocean, with each visit':'Your staff'],['Social media',[q.p8?'8 to 12 photo posts':'',q.vid?`${q.vid} video${q.vid>1?'s':''}`:''].filter(Boolean).join(', ')||'Your team'],['Extra features',free?`All of them, ${usd(BUNDLE)} a month`:'Not decided yet'],['Clover',(K[st.cl]?.[2]??'Not checked yet')+(st.cp.trim()?`, ${st.cp.trim()} plan`:'')],['Estimated month',usd(c.m)]]};
