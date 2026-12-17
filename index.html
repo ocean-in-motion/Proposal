@@ -56,26 +56,21 @@ img{max-width:100%;height:auto;display:block}
 
 <style>
 #tour .in{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(24px,4vw,64px);align-items:center}
-#tabs{margin-top:24px}
-#tabs button{display:block;width:100%;text-align:left;border:0;background:none;border-top:1px solid var(--line);padding:14px 0;min-height:52px}
-#tabs h3{display:flex;justify-content:space-between;gap:12px;transition:color .3s}
-#tabs h3 span{font:500 14px/1.6 "Red Hat Text",system-ui,sans-serif;letter-spacing:0;color:var(--mute);text-align:right}
-#tabs button[aria-selected=true] h3{color:var(--a)}
-.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}.more>div{overflow:hidden;visibility:hidden;transition:visibility .45s}
-.more.on{grid-template-rows:1fr}.more.on>div{visibility:visible}.more p{color:var(--mute);font-size:16px}.more a{display:inline-block;padding:10px 0 16px}
+#does{list-style:none;margin:24px 0 0;padding:0;border-bottom:1px solid var(--line)}
+#does li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:13px 0;font:700 20px/1.3 "Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em}
+#does span{font:500 14px/1.6 "Red Hat Text",system-ui,sans-serif;letter-spacing:0;color:var(--mute);text-align:right}
+#visit{margin-top:26px}
 .scr{position:relative;background:var(--tint);border-radius:26px;padding:clamp(16px,3.4vw,46px) clamp(16px,3.4vw,46px) clamp(30px,5vw,66px);transition:background .6s}
 .brw{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -22px #14182b66,0 0 0 1px #14182b1f}
 .brw .top{display:flex;align-items:center;gap:7px;padding:9px 14px;background:#e9ebf1}.brw .top i{width:10px;height:10px;border-radius:50%;background:#b6bccb}.brw .top span{margin:0 auto;background:#fff;border-radius:99px;padding:2px 22px;font-size:13px;color:#4a5066;translate:-18px 0}
 .vw{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8b91a5 #eceef3}.vw:focus-visible{outline:3px solid var(--b);outline-offset:-3px}.vw img{width:100%;height:auto;display:block}
-.shots{position:relative;aspect-ratio:1264/850;overflow:hidden}
-.shots .vw{position:absolute;inset:0;background:#fff;transform:translateY(102%);transition:transform .75s var(--ease);z-index:1}
-.shots .vw.was{transform:none;z-index:0;transition:none}.shots .vw.on{transform:none;z-index:2}
+#vd{aspect-ratio:1264/850}
 .fon{position:absolute;right:clamp(6px,1.4vw,20px);bottom:-22px;width:25%;padding:clamp(3px,.45vw,6px);border-radius:clamp(14px,2vw,28px);background:#12141f;box-shadow:0 24px 60px -18px #14182b80;z-index:3}
 .fon .scr2{position:relative;border-radius:clamp(11px,1.6vw,22px);overflow:hidden}.fon .vw{aspect-ratio:484/980;scrollbar-width:none}.fon .vw::-webkit-scrollbar{display:none}.fon .bb{position:absolute;left:0;bottom:0;width:100%;height:auto;pointer-events:none}
 .go .brw{animation:vin .9s var(--ease) both}.go .fon{animation:vin .9s .18s var(--ease) both}@keyframes vin{from{opacity:0;transform:translateY(60px)}}
 @media(max-width:820px){#tour .in{grid-template-columns:minmax(0,1fr)}.scr{order:-1}}
 </style>
-<section id="tour" data-n="The Site"><div class="in"><div><h2>What does the site do?</h2><p class="lead">Customers can shop, apply and pay. Scroll inside the screens to look around.</p><div id="tabs"></div></div><div class="scr"><div class="brw"><div class="top"><i></i><i></i><i></i><span>oceanmusicofficial.com</span></div><div class="shots" id="shots"></div></div><div class="fon"><div class="scr2"><div class="vw" id="vm" tabindex="0" role="region" aria-label="Phone homepage, scrollable"><img src="img/full-phone.webp" width="485" height="5410" alt="The homepage on a phone, with the cars stacked one at a time"></div><img class="bb" src="img/full-bar.webp" alt="Call, text, directions and book buttons that stay at the bottom"></div></div></div></div></section>
+<section id="tour" data-n="The Site"><div class="in"><div><h2>What does the site do?</h2><p class="lead">Customers can shop, apply and pay.</p><ul id="does"><li>Browse the cars</li><li>See one car up close</li><li>Apply for financing</li><li>Sell, trade or title pawn</li><li>Book a visit<span>Being connected</span></li><li>Pay online<span>Demo until Clover</span></li></ul><a class="btn" id="visit" href="https://oceanmusicofficial.com/" target="_blank" rel="noopener">Go to the dealership site</a></div><div class="scr"><div class="brw"><div class="top"><i></i><i></i><i></i><span>oceanmusicofficial.com</span></div><div class="vw" id="vd" tabindex="0" role="region" aria-label="Desktop homepage, scrollable"><img src="img/full-desk.webp" width="1425" height="3361" alt="The homepage on a computer, with the logo over the lot, six cars with prices and contact details"></div></div><div class="fon"><div class="scr2"><div class="vw" id="vm" tabindex="0" role="region" aria-label="Phone homepage, scrollable"><img src="img/full-phone.webp" width="485" height="5410" alt="The homepage on a phone, with the cars stacked one at a time"></div><img class="bb" src="img/full-bar.webp" alt="Call, text, directions and book buttons that stay at the bottom"></div></div></div></div></section>
 
 <style>
 #found .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -156,8 +151,8 @@ dl{margin:26px 0 22px}dt{font:700 19px/1.25 "Red Hat Display",system-ui,sans-ser
 .l1{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}.l2{font-family:"Zilla Slab",Georgia,serif;font-weight:700}.l3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;font-size:1.12em}
 #let button{font-size:20px}
 .lk{display:grid;gap:16px}.lk .sign{aspect-ratio:16/8.6}.lk .sign .face span{font-size:clamp(19px,3.3vw,46px)}
-.drw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(14px,2.4vw,36px);background:var(--tint);border-radius:26px;padding:0 clamp(16px,2.6vw,38px) 0 clamp(10px,1.6vw,24px);overflow:hidden;transition:background .6s}
-.drw svg{display:block;width:100%;height:auto}.drw p{font:700 clamp(21px,2vw,28px)/1.2 "Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.drw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(14px,2.4vw,36px);background:var(--tint);border-radius:26px;padding:0 clamp(16px,2.6vw,38px) 0 clamp(10px,1.6vw,24px);overflow:hidden;transition:background .6s}
+.drw svg{display:block;width:100%;max-width:262px;height:auto;justify-self:center}.drw p{font:700 clamp(21px,2vw,28px)/1.2 "Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
 .drw .lg{display:none;transition:opacity .4s}.drw .lg.on{display:inline}.drw .lg.off{opacity:0}
 .drw .lg path{fill:var(--f,none);fill-opacity:0;stroke:var(--s,var(--a));stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:fill-opacity .45s,fill .6s,stroke .6s}.drw .lg.ink path{fill-opacity:1}
 .drw .lg g{transform-box:fill-box;transform-origin:center}
@@ -170,13 +165,12 @@ dl{margin:26px 0 22px}dt{font:700 19px/1.25 "Red Hat Display",system-ui,sans-ser
 </style>
 <section id="brand"><div class="in"><div><h2>Pick the new look together</h2><p class="lead">Type a name and choose colors. The whole presentation changes with you.</p><div class="f"><label for="nm">Business name</label><input id="nm" maxlength="40" autocomplete="off"></div><div class="f"><h3>Colors</h3><div id="pal"></div></div><div class="f"><h3>Lettering</h3><div class="seg" id="let"></div></div><p class="small" style="margin-top:18px">A quick sketch to help you decide. The final logo comes after you choose a direction.</p></div>
 <div class="lk"><div class="sign"><div class="wall"><div class="face"><span id="face" data-name></span></div><div class="str"></div><div class="gl" style="left:5%;width:27%"></div><div class="gl" style="left:36%;width:13%"></div><div class="gl" style="left:53%;width:42%"></div></div><div class="gr"></div></div>
-<div class="drw"><svg viewBox="0 0 480 270" role="img" aria-label="A person at an easel drawing three sample logos, one after another: a car, a shield with a star, and a key">
+<div class="drw"><svg viewBox="130 0 336 270" role="img" aria-label="A hand at an easel drawing three sample logos, one after another: a car, a shield with a star, and a key">
 <g stroke="#8a6a4f" stroke-width="8" stroke-linecap="round"><path d="M290 214 268 268M396 214 418 268M343 214V262"/></g><rect x="250" y="22" width="186" height="192" rx="8" fill="#fff" stroke="var(--ink)" stroke-width="4"/><rect x="240" y="211" width="206" height="11" rx="5" fill="#8a6a4f"/>
 <g class="lg"><g class="a1"><path style="--f:var(--a)" d="M280 138q0-18 18-22l17-4q15-25 38-25h9q18 0 27 25l8 3q9 4 9 14v9q0 5-5 5H286q-6 0-6-5z"/><path style="--f:#fff" d="M329 111q9-14 23-14h7q11 0 17 14z"/><path style="--f:var(--ink);--s:var(--ink)" d="M297 143a11 11 0 1 0 22 0a11 11 0 1 0-22 0"/><path style="--f:var(--ink);--s:var(--ink)" d="M370 143a11 11 0 1 0 22 0a11 11 0 1 0-22 0"/></g><path style="--s:var(--b)" d="M276 172q66-18 134 0"/></g>
 <g class="lg"><path style="--f:var(--a)" d="M343 58q24 14 50 14v42q0 42-50 66q-50-24-50-66v-42q26 0 50-14z"/><g class="a2"><path style="--f:var(--b);--s:var(--b)" d="M343 88l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z"/></g></g>
 <g class="lg"><g class="a3"><path style="--f:var(--a)" d="M327 110h76v15h-9v14h-14v-14h-10v10h-13v-10h-30a27 27 0 1 1 0-15z"/><path style="--f:#fff" d="M292 117a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/></g><path style="--s:var(--b)" d="M282 170h122"/></g>
-<g id="me"><path d="M84 280q-6-100 22-122q16-12 34 0q20 16 18 122z" fill="var(--a)" style="transition:fill .6s"/><path d="M112 126h24v30q-12 12-24 0z" fill="#b87f5d"/><circle cx="91" cy="72" r="17" fill="#2a1d1a"/><path d="M98 104q-8-48 30-50q34 0 32 34l-8 2-40 34q-12-4-14-20z" fill="#2a1d1a"/><path d="M114 88q14 0 24-14q16 6 18 18l5 11q1 3-4 4l-1 11q-1 9-12 9-28 2-30-39z" fill="#c98f6b"/><circle cx="146" cy="95" r="2.6" fill="#2a1d1a"/><path d="M143 115q6 1 10-3" fill="none" stroke="#2a1d1a" stroke-width="2.4" stroke-linecap="round"/><circle cx="116" cy="99" r="6" fill="#c98f6b"/></g>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="arm" stroke="color-mix(in srgb,var(--a) 82%,#fff)" stroke-width="22"/><path id="cuf" stroke="#c98f6b" stroke-width="15"/></g><g id="pen"><path d="M0 0-7-8-32-21-36-13-11-1z" fill="var(--b)"/><path d="M0 0-7-8-11-1z" fill="var(--ink)"/><circle cx="-19" cy="-3" r="9.5" fill="#c98f6b"/></g></svg><p>I’ll draw and animate your new logo for you.</p></div></div></div></section>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="cuf" stroke="#c98f6b" stroke-width="18"/><path id="arm" stroke="var(--a)" stroke-width="32" style="transition:stroke .6s"/></g><g id="pen"><path d="M0 0-7-8-32-21-36-13-11-1z" fill="var(--b)"/><path d="M0 0-7-8-11-1z" fill="var(--ink)"/><circle cx="-19" cy="-3" r="11.5" fill="#c98f6b"/></g></svg><p>I’ll draw and animate your new logo for you.</p></div></div></div></section>
 
 <style>
 #clover .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
@@ -291,7 +285,7 @@ const halt=()=>{if(raf1&&raf1.t)cancelAnimationFrame(raf1.id);else if(raf1)cance
 let rolled=0;addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const v=e.target.closest?.('.vw');if(v&&performance.now()-rolled>350&&(e.deltaY>0?v.scrollTop+v.clientHeight<v.scrollHeight-1:v.scrollTop>0))return;e.preventDefault();rolled=performance.now();push(e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1))},{passive:false});
 ['touchstart','pointerdown'].forEach(t=>addEventListener(t,halt,{passive:true}));
 const topOf=s=>s.getBoundingClientRect().top+scrollY;
-const enter=s=>{if(!s.classList.contains('go')){s.classList.add('go');if(s.id==='admin')sweep();if(s.id==='tour'){seen=true;peek($('v'+was),1300);peek($('vm'),1550)}}};
+const enter=s=>{if(!s.classList.contains('go')){s.classList.add('go');if(s.id==='admin')sweep();if(s.id==='tour'){peek($('vd'),1300);peek($('vm'),1550)}}};
 let was1=-1;const mark=()=>{let k=0;secs.forEach((s,i)=>{const t=s.getBoundingClientRect().top;if(t<innerHeight*.45)k=i;if(t<innerHeight*.7&&t>-s.offsetHeight)enter(s)});cur=k;if(k===was1)return;was1=k;$('pos').textContent=`${k+1} of ${secs.length}`;let on=-1;heads.forEach((s,i)=>{if(secs.indexOf(s)<=k)on=i});$$('#nav a').forEach((l,i)=>i===on?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));if(secs[k].id!=='admin')cancelAnimationFrame(drift);else if(!$('vp1').hidden&&!pano.classList.contains('hit'))spin()};
 let aim=0,aimT=0;const jump=i=>{i=Math.max(0,Math.min(secs.length-1,i));aim=i;aimT=performance.now();glide(topOf(secs[i]))};
 const go=d=>jump((raf1&&raf1.t&&performance.now()-aimT<1700?aim:cur)+d);
@@ -302,23 +296,12 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(e.target.matches('input')&&e.key!=='PageDown'&&e.key!=='PageUp')return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(d)}});
 
 // tour
-const T=[['Browse the cars','','Search by make or model, and filter by body type, price, year and mileage.','shop','shop/','Open inventory'],
-['See one car up close','','Photos, price, mileage, an honest report, a payment estimator and a test drive button.','car','product/2022-vantree-gt-coupe/','Open a car page'],
-['Apply for financing','','Customers see how it works and what to have ready, then fill out the application.','finance','financing/','Open financing'],
-['Sell, trade or title pawn','','They describe the vehicle and its condition. Your team sends the estimate.','sell','sell-or-trade/','Open sell or trade'],
-['Book a visit','Being connected','Pick a day and time, or ask the AI assistant to do it.','book','book-appointment/','Open booking'],
-['Pay online','Demo until Clover','Monthly payment, payoff, partial payment or fee.','pay','pay-online/','Open pay online']];
-$('shots').innerHTML=T.map((t,i)=>`<div class="vw" id="v${i}" tabindex="0" role="region" aria-label="${t[0]} page, scrollable"><img src="img/${t[3]}.webp" alt="${t[0]} page"></div>`).join('');
-$('tabs').innerHTML=T.map((t,i)=>`<button id="t${i}" aria-expanded="false" aria-controls="m${i}"><h3>${t[0]}${t[1]?`<span>${t[1]}</span>`:''}</h3></button><div class="more" id="m${i}"><div><p>${t[2]}</p><a href="${S+t[4]}" target="_blank" rel="noopener">${t[5]}</a></div></div>`).join('');
-let was=-1,seen=false;
 // each screen scrolls itself down and back once, and stops as soon as someone takes over
 const peek=(v,wait)=>{const id=v.run=(v.run||0)+1,stop=()=>v.run++;['wheel','pointerdown','keydown','touchstart'].forEach(t=>v.addEventListener(t,stop,{once:true,passive:true}));const t0=performance.now()+wait,f=t=>{if(v.run!==id)return;const p=Math.max(0,Math.min(1,(t-t0)/4200));v.scrollTop=Math.sin(p*Math.PI)**2*Math.min(v.clientHeight*.9,v.scrollHeight-v.clientHeight);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const show=i=>{if(i===was)return;T.forEach((_,k)=>{const v=$('v'+k);v.classList.toggle('was',k===was);v.classList.toggle('on',k===i);v.inert=k!==i;if(k!==i)v.run=(v.run||0)+1;$('t'+k).setAttribute('aria-selected',k===i);$('t'+k).setAttribute('aria-expanded',k===i);$('m'+k).classList.toggle('on',k===i)});was=i;const v=$('v'+i);v.scrollTop=0;if(seen)peek(v,900)};
-T.forEach((_,i)=>$('t'+i).onclick=()=>show(i));show(0);
 
 // the artist: the pencil follows each line as it is drawn, then the logo fills in and moves
 (()=>{const L=$$('.drw .lg').map(g=>({g,p:[...g.querySelectorAll('path')].map(e=>({e,n:e.getTotalLength()}))})),rest={x:262,y:196};
-const pose=q=>{const lean=Math.max(0,(q.x-262)*.42),sx=132+lean,sy=170,hx=q.x-19,hy=q.y-3,dx=hx-sx,dy=hy-sy,d=Math.min(Math.hypot(dx,dy),203),b=102,k=Math.sqrt(Math.max(0,b*b-d*d/4)),n=Math.hypot(dx,dy),ex=sx+dx/2-dy/n*k,ey=sy+dy/2+dx/n*k,m=(a,c,t)=>a+(c-a)*t;$('me').setAttribute('transform',`translate(${lean} 0)`);$('pen').setAttribute('transform',`translate(${q.x} ${q.y})`);$('arm').setAttribute('d',`M${sx} ${sy}L${ex} ${ey}L${m(ex,hx,.62)} ${m(ey,hy,.62)}`);$('cuf').setAttribute('d',`M${m(ex,hx,.7)} ${m(ey,hy,.7)}L${hx} ${hy}`)};
+const pose=q=>{const hx=q.x-19,hy=q.y-3,bx=168+(q.x-262)*.4,by=345,n=Math.hypot(bx-hx,by-hy),ux=(bx-hx)/n,uy=(by-hy)/n,at=d=>`${hx+ux*d} ${hy+uy*d}`;$('pen').setAttribute('transform',`translate(${q.x} ${q.y})`);$('cuf').setAttribute('d',`M${hx} ${hy}L${at(40)}`);$('arm').setAttribute('d',`M${at(52)}L${bx} ${by}`)};
 const ez=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;let i=0,run=false,raf=0,left=0,prev=0,plan=[],at={...rest};
 const load=()=>{const l=L[i],sum=l.p.reduce((a,x)=>a+x.n,0);L.forEach(x=>x.g.setAttribute('class','lg'+(x===l?' on':'')));plan=[];let from=rest;l.p.forEach(x=>{x.e.style.strokeDasharray=x.n+1;x.e.style.strokeDashoffset=x.n+1;x.e.style.strokeOpacity=0;const s=x.e.getPointAtLength(0),e=x.e.getPointAtLength(x.n),a=from;plan.push([260,p=>at={x:a.x+(s.x-a.x)*ez(p),y:a.y+(s.y-a.y)*ez(p)}],[350+x.n/sum*3000,p=>{const d=x.n*ez(p);x.e.style.strokeOpacity=1;x.e.style.strokeDashoffset=p<1?x.n+1-d:0;const q=x.e.getPointAtLength(d);at={x:q.x,y:q.y}}]);from=e});const a=from;plan.push([420,p=>{l.g.classList.add('ink');at={x:a.x+(rest.x-a.x)*ez(p),y:a.y+(rest.y-a.y)*ez(p)}}],[2500,()=>l.g.classList.add('play')],[450,()=>l.g.classList.add('off')]);left=0};
 const tick=t=>{if(!run)return;left+=Math.min(50,t-prev);prev=t;while(left>=plan[0][0]){left-=plan[0][0];plan.shift()[1](1);if(!plan.length){i=(i+1)%L.length;load()}}plan[0][1](left/plan[0][0]);pose(at);raf=requestAnimationFrame(tick)};
